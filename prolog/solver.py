@@ -64,7 +64,7 @@ class Solver:
                         try:
                             yield from self.solve(rest, new_sub)
                         except CutException:
-                            raise
+                            return
                 elif isinstance(renamed, Rule):
                     new_sub = unify(resolved_goal, renamed.head, sub)
                     if new_sub is not None:
@@ -72,7 +72,7 @@ class Solver:
                         try:
                             yield from self.solve(new_goals, new_sub)
                         except CutException:
-                            raise
+                            return
 
     def _rename_variables(self, clause):
         self._var_counter += 1
